@@ -176,3 +176,6 @@ Use la siguiente tabla para consolidar la ejecución:
 - ≤ 3 defectos menores abiertos con plan de corrección.
 - ≥ 95% de casos ejecutados y ≥ 90% de éxito.
 - Cobertura de regresión en incidencias conocidas.
+
+---
+© Plan de Pruebas — Gestión Quilhuica
