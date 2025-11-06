@@ -1,6 +1,6 @@
-#Proyecto Gestión Quilhuica
+# Proyecto Gestión Quilhuica
 
-**Sistema Web de Control de Inventario, Aplicación de Productos y Monitoreo Agrícola.**  
+**Sistema Web de Control de Inventario, Aplicación de Productos y Trazabilidad Agrícola.**  
 Desarrollado en **Django 4.2 / PostgreSQL**, bajo la metodología **Scrum**, para la empresa **Agrícola Quilhuica**.
 
 ---
@@ -23,20 +23,6 @@ integrando módulos de control de stock, casetas, notificaciones y reportes din�
 | **Notificaciones** | Alertas automáticas por stock bajo o vencimiento próximo (Twilio / WhatsApp). |
 | **Reportes** | Exportación a CSV, XLSX y PDF con filtros por usuario, fecha y caseta. |
 | **Dashboard** | Visualización general del sistema con métricas y gráficos dinámicos. |
-
----
-
-##  Documentación del Proyecto
-
-| Sección | Descripción |
-|----------|--------------|
-| [**Plan de Pruebas Integral**](./Plan-de-Pruebas-Integral-–-Gestión-Quilhuica) | Documento QA completo con casos funcionales, no funcionales y métricas Scrum. |
-|  [**Resultados de Pruebas y KPIs**](./Resultados-de-Pruebas-y-KPIs) | Tablas de ejecución y cobertura por sprint. |
-| [**Defectos y Pruebas de Regresión**](./Defectos-y-Regresión) | Registro de incidencias y validaciones corregidas. |
-| [**Instalación y Despliegue**](./Instalación-y-Despliegue) | Guía técnica de entorno (Python, PostgreSQL, VM, dependencias). |
-| [**Arquitectura del Sistema**](./Arquitectura-del-Sistema) | Estructura Django, apps, modelos y relaciones. |
-|  [**Roles y Permisos**](./Roles-y-Permisos) | Descripción de roles de usuario y sus restricciones. |
-| [**Manual de Usuario**](./Manual-de-Usuario) | Guía operativa para administradores y encargados. |
 
 ---
 
