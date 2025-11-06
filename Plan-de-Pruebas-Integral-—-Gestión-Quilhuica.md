@@ -1,0 +1,181 @@
+
+**Fecha:** 2025-11-06  
+**Alcance:** Cobertura funcional y no funcional del sistema completo (módulos y flujos principales).  
+**Entorno recomendado:** Python 3.11, Django 4.2.x, PostgreSQL, Bootstrap 5.x. & requeriments.txt
+
+## Objetivos
+- Validar que las funcionalidades cumplan con los **requerimientos del cliente** y buenas prácticas.
+- Detectar defectos antes de la entrega final y **medir KPIs de calidad**.
+- Asegurar **seguridad, rendimiento y usabilidad** en los flujos críticos.
+
+## Estrategia de Pruebas
+- **Pruebas Funcionales:** por módulo y flujo de negocio.
+- **Pruebas No Funcionales:** rendimiento, seguridad, compatibilidad, UX.
+- **Regresión:** basadas en incidencias reportadas.
+- **Datos de Prueba:** productos, categorías, casetas, equipos, sectores, usuarios con roles (Admin, Encargado).
+
+## Métricas y KPIs
+**Métricas Scrum (Sprint en curso):**
+- **Defectos abiertos / cerrados:** conteo y tendencia por severidad (bloqueante, mayor, menor).
+- **Días para cerrar defectos (MTTR de bugs):** promedio desde apertura hasta cierre.
+- **Cobertura funcional de pruebas (%):** casos ejecutados / casos planificados.
+- **Tasa de éxito de pruebas (%):** casos 'Cumple' / casos ejecutados.
+- **Lead Time / Cycle Time:** desde “En Progreso” hasta “Done” por historia.
+- **Cumplimiento de DoD / DoR:** % de historias que cumplieron Definition of Done / Ready.
+
+### Login — Casos de Prueba Funcionales
+
+| ID | Caso | Pasos | Resultado Esperado (automático) | Criterio de Aceptación |
+|---|---|---|---|---|
+| TC-LOGIN-01 | Login con credenciales válidas | Navegar a `/login/`<br>Ingresar usuario y contraseña válidos<br>Enviar formulario | Redirige a `dashboard/` mostrando su respectiva vista. | Se accede al panel sin errores y se crea sesión. |
+| TC-LOGIN-02 | Login inválido (credenciales incorrectas) | `/login/`<br>Ingresar usuario válido con contraseña incorrecta<br>Enviar | Permanece en login con mensaje de error visible. | No crea sesión; URL protegidas siguen inaccesibles. |
+| TC-LOGIN-03 | Acceso a URL protegida sin sesión | Abrir una URL protegida (p.ej. `/product/list/`) sin estar autenticado | Redirige a `/login/` con `next` configurado. | No se muestra contenido sensible. |
+| TC-LOGIN-04 | Logout | Click en 'Salir' o `/logout/` | Finaliza sesión y devuelve a login. | No permite acceder a URLs protegidas sin reautenticación. |
+| TC-LOGIN-05 | Token Guardar contraseña |Login con credenciales válidas, seleccionar recordarme  | token guardado en cookies del navegador |  token guardado en cookies del navegador |
+
+### Product — Casos de Prueba Funcionales
+
+| ID | Caso | Pasos | Resultado Esperado (automático) | Criterio de Aceptación |
+|---|---|---|---|---|
+| TC-PROD-01 | Crear producto | `/product/new/`<br>Completar formulario<br>Guardar | Mensaje de éxito y producto visible en listado con datos correctos. | Validaciones de campos obligatorios; evita duplicados según reglas. |
+| TC-PROD-02 | Editar producto existente | `/product/` listado<br>Acceder a 'Editar' producto<br>Modificar y guardar | Actualiza registro y refleja cambios en listado/detalle. | Mantiene integridad de relaciones (presentación, categoría, etc.). |
+| TC-PROD-03 | Eliminar producto (con o sin stock asociado) | Abrir detalle<br>Eliminar | Se elimina el producto | Historial/movimientos no quedan huérfanos. |
+| TC-PROD-04 | Crear Categoria | Usar el checkbox de 'Crear Categoria' al crear producto | lista desplegable no se renderiza y aparece form para creación de categoria. | Se crea la categoria conjunto el producto |
+| TC-PROD-05 | Crear Presentacion | Usar el checkbox de 'Crear Presentacion' al crear producto | lista desplegable no se renderiza y aparece form para creación de presentacion. | Se crea la presentacion conjunto el producto |
+### Warehouse — Casos de Prueba Funcionales
+
+| ID | Caso | Pasos | Resultado Esperado (automático) | Criterio de Aceptación |
+|---|---|---|---|---|
+| TC-WARE-01 | Login como administrador Crear caseta | `/warehouse/new/`<br>Completar campos<br>Guardar | Caseta creada con `type='shed'` por defecto. | Visible en listado de casetas; fechas correctas. |
+| TC-WARE-02 | Asignar equipos y sectores (UX de 'Agregar N equipos') | En formulario de caseta, usar 'Agregar N equipos'<br>Definir sectores por equipo<br>Guardar | Se crean `Equipment` y `Sector` asociados. Numeración consistente. | No aparece checkbox de borrado, UX simplificada según diseño. |
+| TC-WARE-03| Permisos de roles (filtro entre sus casetas) | Login como Encargado<br>Ver listados que deben mostrar solo sus casetas<br>Probar filtro | Solo ve/filtra casetas asignadas. | No se muestran casetas de otros usuarios. |
+| TC-WARE-04| Editar Casetas | Login como Administrador<br>Ver listados de casetas<br>Editar | Edita las casetas,equipos y sectores | Edita la caseta |
+| TC-WARE-05| Eliminar Casetas | Login como Administrador<br>Ver listados de casetas<br>Eliminar | Elimina las casetas,equipos y sectores asociados | Elimina la caseta |
+
+### Application — Casos de Prueba Funcionales
+
+| ID | Caso | Pasos | Resultado Esperado (automático) | Criterio de Aceptación |
+|---|---|---|---|---|
+| TC-APP-01 | Crear aplicación de producto | `/application/new/`<br>Seleccionar caseta → equipo/sector válidos<br>Agregar productos y dosis<br>Guardar | Aplicación creada; detalle asociado (ApplicationDetail). | Stock afectado según reglas si corresponde. |
+| TC-APP-02 | Validación sector vs caseta | Tratar de seleccionar un Sector al cual no pertenece el equipo<br>Guardar | el formulario no lo permite | No se crea registro. |
+| TC-APP-03 | Cancelar Aplicacion | Crear aplicación e ir hacia la confirmación<br>Cancelar | No se registra la aplicación, no se elimina stock y no se crea registro en los reportes | Aplicación no creada, redirige a aplicación |
+### Notification — Casos de Prueba Funcionales
+
+| ID | Caso | Pasos | Resultado Esperado (automático) | Criterio de Aceptación |
+|---|---|---|---|---|
+| TC-NOTIF-01 | Notificación de stock bajo | Configurar umbral<br>Reducir stock por debajo de límite<br>Ejecutar tarea programada | Se crea `Notification` tipo 'low_stock' y aparece en UI (in-app / WhatsApp si Twilio). | Permite marcar como leída / posponer. |
+| TC-NOTIF-02 | Notificación por vencimiento próximo | Crear productos con `expire_at` dentro de Días EXPIRING_DAYS<br>Lanzar checker programado | Se generan notificaciones 'expiring'. | Alerta renderizada correctamente|
+
+### Reports — Casos de Prueba Funcionales
+
+| ID | Caso | Pasos | Resultado Esperado (automático) | Criterio de Aceptación |
+|---|---|---|---|---|
+| TC-REP-01 | Descargar reportes | `/reports/`<br>Dejar Filtros vacios | Exporta CSV, XLSX y PDF sin error  | Fechas correctas; encoding UTF-8; separador esperado, Reporte almacenado |
+| TC-REP-02 | Manejo de parámetros | Invocar export con `user=` y `warehouse=` ademas de `Fechas` con valores de la lista desplegable | Genera la lista con los datos filtrados | No aparece `ValueError: Field  |
+| TC-REP-03 | Fechas Invalidas | Seleccionar fechas dentro de rangos que no haya datos<br>Filtrar | Muestra que no hay datos disponibles | No renderiza datos ni muestra errores de campos
+
+### Dashboard — Casos de Prueba Funcionales
+
+| ID | Caso | Pasos | Resultado Esperado (automático) | Criterio de Aceptación |
+|---|---|---|---|---|
+| TC-DASH-01 | Render del panel con filtros (admin vs encargado) | Login admin → abrir dashboard<br>Login encargado → abrir dashboard | Admin ve Bodega Principal y filtros globales; encargado ve solo su caseta. | Consultas y gráficos cargan sin errores JS. |
+| TC-DASH-02 | Responsividad y estilos | Reducir viewport<br>Comprobar tablas y tarjetas | No hay desbordes; estilos aplican (Bootstrap/estilos custom). | Sin solapamientos; tooltips si corresponde. |
+### Base — Casos de Prueba Funcionales
+
+| ID | Caso | Pasos | Resultado Esperado (automático) | Criterio de Aceptación |
+|---|---|---|---|---|
+| TC-BASE-01 | Smoke Test base | Abrir vista principal del módulo base<br>Recorrer opciones del menú<br>Volver al home | Sin errores 5xx/4xx; navegación fluida. | Sin trazas de error en consola/servidor. |
+
+## Pruebas No Funcionales
+
+### Rendimiento y Carga
+- **NF-PERF-01**: Tiempo de respuesta de vistas críticas (`/login/`, `/product/list/`, `/dashboard/`) < 800 ms (promedio).
+- **NF-PERF-02**: Exportaciones a CSV registros en < 5 s;
+
+### Seguridad
+- **NF-SEC-01**: Rutas protegidas requieren autenticación (middleware).
+- **NF-SEC-02**: Autorización por rol (Admin, Encargado de Caseta): acceso y visibilidad correctos.
+- **NF-SEC-03**: CSRF habilitado en formularios; cabeceras seguras (X-Frame-Options, etc.).
+- **NF-SEC-04**: Validación de entradas (server-side) evita inyección SQL/XSS.
+
+### Usabilidad (UX)
+- **NF-UX-01**: Formularios claros, validaciones inline, mensajes de confirmación.
+- **NF-UX-02**: Flujos críticos ≤ 3–4 clics promedio.
+- **NF-UX-03**: Responsive correcto (móvil/tablet/escritorio).
+
+### Compatibilidad
+- **NF-COMP-01**: Chrome, Edge y Firefox en resoluciones 1366×768, 1920×1080.
+- **NF-COMP-02**: Soporte de idioma/español; formatos de fecha `YYYY-MM-DD`.
+
+### Confiabilidad y Mantenibilidad
+- **NF-REL-01**: Manejo de errores controlado; páginas 404/500 personalizadas.
+- **NF-MAINT-01**: Logs con contexto; sin stacktraces crudos al usuario.
+
+## Pruebas de Regresión (Incidencias Conocidas)
+
+- **REG-01**: Export CSV con `user=` y `warehouse=` vacíos no debe lanzar `ValueError` por `None`.
+- **REG-02**: Reporte 'aplicaciones' no debe acceder a `equipo_num` si no existe en `Equipment`.
+- **REG-03**: Template `application_form_optimized.html` debe existir o la vista debe apuntar al template correcto (evitar `TemplateDoesNotExist`).
+- **REG-04**: Reemplazo de WeasyPrint por librería actual debe compilar PDFs sin errores de dependencias.
+- **REG-05**: Filtro Encargado de Caseta muestra solo casetas asignadas y permite filtrar entre ellas.
+
+## Apéndice: Endpoints detectados (heurístico) 
+
+comentario Eduardo: Esto encontre y hay que revisar a si lo hice bien o no
+
+| Archivo | Endpoint |
+|---|---|
+| /mnt/data/gestion_extracted/dashboard/urls.py | `dashboard/activity-feed/` |
+| /mnt/data/gestion_extracted/dashboard/urls.py | `test-error/` |
+| /mnt/data/gestion_extracted/gestion/urls.py | `admin/` |
+| /mnt/data/gestion_extracted/gestion/urls.py | `login/` |
+| /mnt/data/gestion_extracted/gestion/urls.py | `register/` |
+| /mnt/data/gestion_extracted/gestion/urls.py | `products/` |
+| /mnt/data/gestion_extracted/gestion/urls.py | `warehouse/` |
+| /mnt/data/gestion_extracted/gestion/urls.py | `base_desing/` |
+| /mnt/data/gestion_extracted/gestion/urls.py | `application/` |
+| /mnt/data/gestion_extracted/gestion/urls.py | `notification/` |
+| /mnt/data/gestion_extracted/gestion/urls.py | `reports/` |
+| /mnt/data/gestion_extracted/gestion/urls.py | `cambiar-contrasena-inicial/` |
+| /mnt/data/gestion_extracted/gestion/urls.py | `reset_password/` |
+| /mnt/data/gestion_extracted/gestion/urls.py | `reset_password_sent/` |
+| /mnt/data/gestion_extracted/gestion/urls.py | `reset/<uidb64>/<token>/` |
+| /mnt/data/gestion_extracted/gestion/urls.py | `reset_password_complete/` |
+| /mnt/data/gestion_extracted/login/urls.py | `logout/` |
+| /mnt/data/gestion_extracted/notification/urls.py | `check/` |
+| /mnt/data/gestion_extracted/notification/urls.py | `mark-read/` |
+| /mnt/data/gestion_extracted/product/urls.py | `new/` |
+| /mnt/data/gestion_extracted/product/urls.py | `<int:pk>/edit/` |
+| /mnt/data/gestion_extracted/product/urls.py | `<int:pk>/delete/` |
+| /mnt/data/gestion_extracted/product/urls.py | `add_stock/` |
+| /mnt/data/gestion_extracted/reports/urls.py | `export/` |
+| /mnt/data/gestion_extracted/warehouse/urls.py | `new/` |
+| /mnt/data/gestion_extracted/warehouse/urls.py | `edit/<int:pk>/` |
+| /mnt/data/gestion_extracted/warehouse/urls.py | `delete/<int:pk>/` |
+| /mnt/data/gestion_extracted/warehouse/urls.py | `transfer-product/` |
+| /mnt/data/gestion_extracted/warehouse/urls.py | `inventario/` |
+| /mnt/data/gestion_extracted/warehouse/urls.py | `inventario/` |
+| /mnt/data/gestion_extracted/warehouse/urls.py | `ajax/products/<int:warehouse_id>/` |
+| /mnt/data/gestion_extracted/application/urls.py | `new/` |
+| /mnt/data/gestion_extracted/application/urls.py | `confirm/` |
+| /mnt/data/gestion_extracted/application/urls.py | `cancel/` |
+| /mnt/data/gestion_extracted/application/urls.py | `api/products/` |
+| /mnt/data/gestion_extracted/application/urls.py | `ajax/sectores_by_caseta/` |
+| /mnt/data/gestion_extracted/base/urls.py | `base/` |
+
+## Registro de Resultados
+
+Use la siguiente tabla para consolidar la ejecución:
+
+| ID | Resultado Obtenido | Estado (Cumple / No cumple) | Evidencia (captura/log) | Incidencia vinculada |
+|----|--------------------|-----------------------------|--------------------------|----------------------|
+|    |                    |                             |                          |                      |
+
+## Criterios de Aceptación Final
+- 0 defectos bloqueantes abiertos.
+- ≤ 3 defectos menores abiertos con plan de corrección.
+- ≥ 95% de casos ejecutados y ≥ 90% de éxito.
+- Cobertura de regresión en incidencias conocidas.
+
+---
+© Plan de Pruebas — Gestión Quilhuica
