@@ -26,7 +26,8 @@ integrando m√≥dulos de control de stock, casetas, notificaciones y reportes din√
 
 ---
 
-## Estado Actual del Proyecto
+## Estado Actual del Proyecto General
+Para mas detalle Trello 
 
 | Sprint | Enfoque | Estado |
 |--------|----------|--------|
