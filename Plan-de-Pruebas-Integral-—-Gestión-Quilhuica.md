@@ -16,12 +16,8 @@
 
 ## Métricas y KPIs
 **Métricas Scrum (Sprint en curso):**
-- **Defectos abiertos / cerrados:** conteo y tendencia por severidad (bloqueante, mayor, menor).
-- **Días para cerrar defectos (MTTR de bugs):** promedio desde apertura hasta cierre.
-- **Cobertura funcional de pruebas (%):** casos ejecutados / casos planificados.
 - **Tasa de éxito de pruebas (%):** casos 'Cumple' / casos ejecutados.
-- **Lead Time / Cycle Time:** desde “En Progreso” hasta “Done” por historia.
-- **Cumplimiento de DoD / DoR:** % de historias que cumplieron Definition of Done / Ready.
+- **Porcentaje realizado:** % medir cuántos artefactos ya están completamente validados.
 
 ### Login — Casos de Prueba Funcionales
 
