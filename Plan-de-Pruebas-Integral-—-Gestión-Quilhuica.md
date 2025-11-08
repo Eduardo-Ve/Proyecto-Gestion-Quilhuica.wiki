@@ -47,7 +47,7 @@
 | ID | Caso | Pasos | Resultado Esperado (automático) | Criterio de Aceptación |
 |---|---|---|---|---|
 | TC-WARE-01 | Login como administrador Crear caseta | `/warehouse/new/`<br>Completar campos<br>Guardar | Caseta creada con `type='shed'` por defecto. | Visible en listado de casetas; fechas correctas. |
-| TC-WARE-02 | Asignar equipos y sectores (UX de 'Agregar N equipos') | En formulario de caseta, usar 'Agregar N equipos'<br>Definir sectores por equipo<br>Guardar | Se crean `Equipment` y `Sector` asociados. Numeración consistente. | No aparece checkbox de borrado, UX simplificada según diseño. |
+| TC-WARE-02 | Asignar equipos y sectores (UX de 'Agregar N equipos') | En formulario de caseta, usar 'Agregar N equipos'<br>Definir sectores por equipo<br>Guardar | Se crean `Equipment` y `Sector` asociados. Numeración consistente. |Se agrega las casetas segun el N equipos y sectores |
 | TC-WARE-03| Permisos de roles (filtro entre sus casetas) | Login como Encargado<br>Ver listados que deben mostrar solo sus casetas<br>Probar filtro | Solo ve/filtra casetas asignadas. | No se muestran casetas de otros usuarios. |
 | TC-WARE-04| Editar Casetas | Login como Administrador<br>Ver listados de casetas<br>Editar | Edita las casetas,equipos y sectores | Edita la caseta |
 | TC-WARE-05| Eliminar Casetas | Login como Administrador<br>Ver listados de casetas<br>Eliminar | Elimina las casetas,equipos y sectores asociados | Elimina la caseta |
