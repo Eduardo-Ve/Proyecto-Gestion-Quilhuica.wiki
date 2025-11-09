@@ -55,7 +55,11 @@
 | TC-APP-01 | Crear aplicación de producto | `/application/new/`<br>Seleccionar caseta → equipo/sector válidos<br>Agregar productos y dosis<br>Guardar | Aplicación creada; detalle asociado (ApplicationDetail). | Stock afectado según reglas si corresponde. |
 | TC-APP-02 | Validación sector vs caseta | Tratar de seleccionar un Sector al cual no pertenece el equipo<br>Guardar | el formulario no lo permite | No se crea registro. |
 | TC-APP-03 | Cancelar Aplicacion | Crear aplicación e ir hacia la confirmación<br>Cancelar | No se registra la aplicación, no se elimina stock y no se crea registro en los reportes | Aplicación no creada, redirige a aplicación |
+| TC-APP-04 | Validar campos obligatorios |Dejar sin seleccionar producto, caseta o sector<br>Guardar| Mensajes de error en los campos requeridos | El sistema impide continuar hasta completar datos obligatorios |
+| TC-APP-05 | Reglas de stock insuficiente | Seleccionar producto con stock menor a dosis requerida<br>Guardar| Mensajes de error en los campos requeridos Error: "Stock insuficiente en bodega" | El sistema impide continuar|
 ### Notification — Casos de Prueba Funcionales
+
+### Notification — Casos de Prueba Funcionales 
 
 | ID | Caso | Pasos | Resultado Esperado (automático) | Criterio de Aceptación |
 |---|---|---|---|---|
