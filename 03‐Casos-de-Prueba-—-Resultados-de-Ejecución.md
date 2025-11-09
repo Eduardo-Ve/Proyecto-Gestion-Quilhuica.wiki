@@ -26,10 +26,15 @@ Toda referencia
 - Estado final: **Módulo Application aprobado**
 
 ---
-### [Siguiente modulo testeado]
+### Smoke Test base
 
 | ID | Resultado Obtenido | Estado (Cumple / No cumple) | Evidencia (captura/log) | Incidencia vinculada |
 |----|--------------------|-----------------------------|--------------------------|----------------------|
-|    |                    |                             |                          |                      |
+| TC-BASE-01   | Flujo completamente funcional. |  Cumple | Evidencia en Trello | Error de ortografía encontrada y solucionada de forma inmediata |
+
+### Criterios de Aceptación Final Smoke Test base
+- Sin trazas de error en consola/servidor.
+
+---
 
 ---
