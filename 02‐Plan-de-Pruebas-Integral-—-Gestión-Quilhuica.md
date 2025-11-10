@@ -57,14 +57,17 @@
 | TC-APP-03 | Cancelar Aplicacion | Crear aplicación e ir hacia la confirmación<br>Cancelar | No se registra la aplicación, no se elimina stock y no se crea registro en los reportes | Aplicación no creada, redirige a aplicación |
 | TC-APP-04 | Validar campos obligatorios |Dejar sin seleccionar producto, caseta o sector<br>Guardar| Mensajes de error en los campos requeridos | El sistema impide continuar hasta completar datos obligatorios |
 | TC-APP-05 | Reglas de stock insuficiente | Seleccionar producto con stock menor a dosis requerida<br>Guardar| Mensajes de error en los campos requeridos Error: "Stock insuficiente en bodega" | El sistema impide continuar|
-### Notification — Casos de Prueba Funcionales
 
 ### Notification — Casos de Prueba Funcionales 
-
-| ID | Caso | Pasos | Resultado Esperado (automático) | Criterio de Aceptación |
-|---|---|---|---|---|
-| TC-NOTIF-01 | Notificación de stock bajo | Configurar umbral<br>Reducir stock por debajo de límite<br>Ejecutar tarea programada | Se crea `Notification` tipo 'low_stock' y aparece en UI (in-app / WhatsApp si Twilio). | Permite marcar como leída / posponer. |
-| TC-NOTIF-02 | Notificación por vencimiento próximo | Crear productos con `expire_at` dentro de Días EXPIRING_DAYS<br>Lanzar checker programado | Se generan notificaciones 'expiring'. | Alerta renderizada correctamente|
+ID | Caso | Pasos | Resultado Esperado (automático) | Criterio de Aceptación
+-- | -- | -- | -- | --
+TC-NOTIF-01 | Notificación de stock bajo | 1. Configurar umbral LOW_STOCK_THRESHOLD.2. Reducir stock por debajo del límite.3. Ejecutar función create_notifications(). | Se crea una instancia de Notification tipo 'low_stock' asociada al producto afectado y al usuario administrador. | La notificación se visualiza en el panel y puede marcarse como leída o posponerse.
+TC-NOTIF-02 | Notificación por vencimiento próximo | 1. Crear productos con expire_at dentro del rango EXPIRING_DAYS.2. Ejecutar create_notifications(). | Se generan notificaciones tipo 'expiring' con la fecha de vencimiento correspondiente. | Las alertas aparecen correctamente en la interfaz y pueden marcarse como leídas.
+TC-NOTIF-03 | Marcar notificaciones como leídas | 1. Crear una Notification de prueba.2. Enviar POST al endpoint /notification/mark_read/. | El campo read cambia a True y se registra read_at con la fecha/hora actual. | El usuario puede marcar una notificación como leída y esta desaparece de la vista de pendientes.
+TC-NOTIF-04 | Listar notificaciones del usuario | 1. Crear una notificación de tipo expiring.2. Acceder a la vista /notification/list/. | La vista renderiza las notificaciones correspondientes al usuario autenticado. | Se muestra el mensaje en la UI (tabla o card) con estado correcto.
+TC-NOTIF-05 | Prevención de notificaciones duplicadas | 1. Crear una Notification existente (no leída).2. Ejecutar create_notifications(). | No se genera una segunda notificación del mismo tipo y producto. | Se mantiene solo una notificación activa por combinación (user, product, notif_type).
+TC-NOTIF-06 | Endpoint /check/ devuelve JSON correcto | 1. Ejecutar create_notifications().2. Realizar GET a /notification/check/. | El endpoint retorna JSON con claves low_stock y expiring y sus respectivos mensajes. | El cliente JavaScript puede interpretar y mostrar las alertas en tiempo real.
+TC-NOTIF-07 | Ejecución manual de alerta de stock bajo (modo debug) | 1. Abrir consola Django: python manage.py shell.2. Ejecutar: from notification.utils import send_low_stock_alert_debugsend_low_stock_alert_debug(threshold=100).3. Verificar salida por consola o logs. | Se imprimen mensajes en consola indicando:– Productos con stock bajo.– Casetas afectadas.– Simulación o envío real de correo y WhatsApp.Sin errores ni duplicaciones. | El sistema ejecuta la alerta manualmente (forzada) sin requerir el scheduler ni condiciones reales. La función puede correrse en entorno local (DEBUG=True) y muestra el resultado en logs.
 
 ### Reports — Casos de Prueba Funcionales
 
