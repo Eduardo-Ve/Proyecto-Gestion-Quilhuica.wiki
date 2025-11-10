@@ -40,13 +40,15 @@
 | TC-PROD-05 | Crear Presentacion | Usar el checkbox de 'Crear Presentacion' al crear producto | lista desplegable no se renderiza y aparece form para creación de presentacion. | Se crea la presentacion conjunto el producto |
 ### Warehouse — Casos de Prueba Funcionales
 
-| ID | Caso | Pasos | Resultado Esperado (automático) | Criterio de Aceptación |
-|---|---|---|---|---|
-| TC-WARE-01 | Login como administrador Crear caseta | `/warehouse/new/`<br>Completar campos<br>Guardar | Caseta creada con `type='shed'` por defecto. | Visible en listado de casetas; fechas correctas. |
-| TC-WARE-02 | Asignar equipos y sectores (UX de 'Agregar N equipos') | En formulario de caseta, usar 'Agregar N equipos'<br>Definir sectores por equipo<br>Guardar | Se crean `Equipment` y `Sector` asociados. Numeración consistente. |Se agrega las casetas segun el N equipos y sectores |
-| TC-WARE-03| Permisos de roles (filtro entre sus casetas) | Login como Encargado<br>Ver listados que deben mostrar solo sus casetas<br>Probar filtro | Solo ve/filtra casetas asignadas. | No se muestran casetas de otros usuarios. |
-| TC-WARE-04| Editar Casetas | Login como Administrador<br>Ver listados de casetas<br>Editar | Edita las casetas,equipos y sectores | Edita la caseta |
-| TC-WARE-05| Eliminar Casetas | Login como Administrador<br>Ver listados de casetas<br>Eliminar | Elimina las casetas,equipos y sectores asociados | Elimina la caseta |
+ID | Caso | Pasos | Resultado Esperado (automático) | Criterio de Aceptación
+-- | -- | -- | -- | --
+TC-WARE-01 | Login como Administrador y creación de caseta | /warehouse/new/ → Completar campos → Guardar | Caseta creada con type='shed' por defecto y registrada correctamente. | Caseta visible en el listado; fechas correctas.
+TC-WARE-02 | Asignar equipos y sectores (UX de “Agregar N equipos”) | En formulario de caseta, usar “Agregar N equipos” → Definir sectores por equipo → Guardar | Se crean objetos Equipment y Sector asociados. Numeración consistente. | Se agregan casetas según el número de equipos y sectores definidos.
+TC-WARE-03 | Permisos de roles (filtro entre sus casetas) | Login como Encargado de Caseta → Ver listados → Probar filtro | Solo ve o filtra las casetas asignadas a su usuario. | No se muestran casetas de otros usuarios.
+TC-WARE-04 | Editar casetas existentes | Login como Administrador → Ver listado → Editar → Guardar cambios | La caseta, sus equipos y sectores se actualizan correctamente. | Cambios reflejados en el listado general.
+TC-WARE-05 | Eliminar casetas | Login como Administrador → Ver listado → Eliminar | Se eliminan la caseta y sus equipos y sectores asociados. | Caseta eliminada del sistema.
+TC-WARE-06 | Acceso restringido según rol | Login como Encargado de Caseta → Intentar acceder a /warehouse/new/ o /warehouse/delete/ | El sistema bloquea el acceso (HTTP 403 o redirección). | Usuarios sin permisos no pueden crear ni eliminar casetas.
+TC-WARE-07 | Traslado de producto entre bodegas | Login como Supervisor → /warehouse/transfer-product/ → Seleccionar producto y cantidad → Guardar | Descuenta stock en bodega principal, aumenta stock en caseta y crea registro en Movement. | Movimiento reflejado correctamente en inventarios y listado de movimientos.
 
 ### Application — Casos de Prueba Funcionales
 
