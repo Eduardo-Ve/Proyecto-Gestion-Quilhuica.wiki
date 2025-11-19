@@ -50,11 +50,10 @@ Para mas detalle Trello
 ## Navegación rápida
 
 - [Plan de Pruebas Integral](./02‐Plan-de-Casos-de-Prueba-Integral-—-Gestión-Quilhuica)
-- [Resultados de Pruebas y KPIs](./Resultados-de-Pruebas-y-KPIs)
-- [Defectos y Regresión](./Defectos-y-Regresión)
+- [Resultados de Pruebas y KPIs](https://trello.com/invite/b/6839069c6b5f0afa7f66d23e/ATTIc00fabc5e664aff23746d92e0417956693A99E1B/sprint-3)
 - [Manual de Usuario](./Manual-de-Usuario)
 - [Arquitectura del Sistema](./Arquitectura-del-Sistema)
-- [Instalación y Despliegue](./Instalación-y-Despliegue)
+- [Instalación y Despliegue](./Instalación-y-Despliegue) / en proceso
 
 ---
 
