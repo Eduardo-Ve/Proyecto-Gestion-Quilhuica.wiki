@@ -49,7 +49,7 @@ Para mas detalle Trello
 
 ## Navegación rápida
 
-- [Plan de Pruebas Integral](./Plan-de-Pruebas-Integral-–-Gestión-Quilhuica)
+- [Plan de Pruebas Integral](./02‐Plan-de-Casos-de-Prueba-Integral-—-Gestión-Quilhuica)
 - [Resultados de Pruebas y KPIs](./Resultados-de-Pruebas-y-KPIs)
 - [Defectos y Regresión](./Defectos-y-Regresión)
 - [Manual de Usuario](./Manual-de-Usuario)
